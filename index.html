@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NextCode — Biblioteca (Protótipo)</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.4/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body class="bg-dark text-white">
+
+  <!-- ================= LOGIN / CADASTRO ================= -->
+  <main id="modalLog" class="d-flex justify-content-center align-items-center vh-100">
+    <div id="campoDosLogs" class="card p-4 shadow-lg bg-dark text-light" style="max-width: 450px; width: 100%;">       
+      <h3 class="text-center mb-3 text-principal-auth">Biblioteca Escolar</h3>
+      <ul class="nav nav-tabs mb-3" id="authTabs" role="tablist">
+        <li class="nav-item"><button class="nav-link active" id="login-tab" data-bs-toggle="tab" data-bs-target="#login">Login</button></li>
+        <li class="nav-item"><button class="nav-link" id="register-tab" data-bs-toggle="tab" data-bs-target="#register">Cadastrar</button></li>
+      </ul>
+
+      <div class="tab-content">
+        <!-- Login -->
+        <div class="tab-pane fade show active" id="login">
+          <form>
+            <div class="mb-3">
+              <label class="form-label">E-mail ou RA</label>
+              <input type="email" class="form-control bg-dark text-white border-secondary" placeholder="email@exemplo.com">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Senha</label>
+              <input type="password" class="form-control bg-dark text-white border-secondary">
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+              <a href="#" class="small text-info">Redefinir senha</a>
+              <button type="button" class="btn btn-primary" id="btnEntrarApp">Entrar</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Cadastro -->
+        <div class="tab-pane fade" id="register">
+          <form>
+            <input class="form-control bg-dark text-white border-secondary mb-2" placeholder="Nome completo">
+            <input class="form-control bg-dark text-white border-secondary mb-2" placeholder="Matrícula/RA">
+            <input class="form-control bg-dark text-white border-secondary mb-2" placeholder="CPF">
+            <select class="form-select bg-dark text-white border-secondary mb-2">
+              <option disabled selected>Tipo</option><option>Aluno</option><option>Professor</option><option>Administrador</option>
+            </select>
+            <input class="form-control bg-dark text-white border-secondary mb-2" placeholder="E-mail">
+            <input class="form-control bg-dark text-white border-secondary mb-2" placeholder="Telefone">
+            <input class="form-control bg-dark text-white border-secondary mb-2" placeholder="Endereço">
+            <textarea class="form-control bg-dark text-white border-secondary mb-2" rows="2" placeholder="Observações"></textarea>
+            <button class="btn btn-primary w-100">Cadastrar</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- =================== APP =================== -->
+  <div id="app" class="app d-none">
+    <aside class="sidebar bg-dark text-white border-end">
+      <div class="sidebar-top d-flex align-items-center gap-2 px-3 py-2">
+        <button id="menuToggle" class="btn btn-sm btn-light"><i class="bi bi-list"></i></button>
+        <span class="fw-semibold">Menu</span>
+      </div>
+      <nav class="nav flex-column px-2 py-3">
+        <a href="#" class="nav-link active" data-screen="catalog"><i class="bi bi-book me-2"></i> Catálogo</a>
+        <a href="#" class="nav-link" data-screen="history"><i class="bi bi-clock-history me-2"></i> Histórico</a>
+        <a href="#" class="nav-link" data-screen="penalties"><i class="bi bi-exclamation-triangle me-2"></i> Atrasos / Multas</a>
+        <a href="#" class="nav-link" data-screen="register-copy"><i class="bi bi-journal-plus me-2"></i> Cadastrar Exemplar</a>
+        <a href="#" class="nav-link" data-screen="reservation"><i class="bi bi-bookmark-check me-2"></i> Reservas</a>
+        <a href="#" class="nav-link" data-screen="reports"><i class="bi bi-bar-chart-line me-2"></i> Relatórios</a>
+        <a href="#" class="nav-link" data-screen="settings"><i class="bi bi-gear me-2"></i> Parâmetros</a>
+        <a href="#" class="nav-link" data-screen="audit"><i class="bi bi-activity me-2"></i> Auditoria</a>
+        <hr class="border-secondary">
+        <div class="px-2 small text-muted">Usuário logado: <strong>Nicolas</strong></div>
+      </nav>
+    </aside>
+
+    <!-- ======= Conteúdo principal ======= -->
+    <section class="main-area">
+      <header class="topbar d-flex justify-content-between align-items-center px-4 py-2 border-bottom">
+        <h5 class="mb-0">Sistema Biblioteca</h5>
+        <button class="btn btn-outline-light btn-sm" id="logout">Sair</button>
+      </header>
+
+      <div id="content" class="content p-4">
+
+    <!-- ========== Catálogo ========= -->
+    <section id="screen-catalog" class="screen">
+      <h4>Catálogo</h4>
+
+      <div class="card bg-dark p-3 mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <div>
+            <strong>Exemplares em destaque</strong>
+            <p class="small text-muted mb-0">Veja os livros mais populares e disponíveis para empréstimo.</p>
+          </div>
+          <div>
+            <button class="btn btn-primary btn-sm me-2" data-bs-toggle="modal" data-bs-target="#modalEmprestimo">
+              <i class="bi bi-book-half me-1"></i> Novo Empréstimo
+            </button>
+            <button class="btn btn-success btn-sm" data-bs-toggle="modal" data-bs-target="#modalDevolucao">
+              <i class="bi bi-arrow-return-left me-1"></i> Registrar Devolução
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="exemplarList" class="row gy-3">
+        <!-- DOM CASMURRO -->
+        <div class="col-md-4">
+          <div class="card exemplar-card h-100 bg-dark text-white border-secondary shadow-sm">
+            <div class="card-body d-flex flex-column">
+              <img class="img-fluid rounded mb-3"
+                src="https://http2.mlstatic.com/dom-casmurro-machado-de-assis-diversas-edicoes-D_NQ_NP_812864-MLB26314589951_112017-F.jpg"
+                alt="Capa do livro Dom Casmurro">
+              <h6 class="card-title">Dom Casmurro</h6>
+              <p class="card-text small mb-1">Autor: Machado de Assis</p>
+              <p class="card-text small mb-2">Editora: Companhia</p>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <span class="badge bg-success">Disponível</span>
+                <div>
+                  <button class="btn btn-sm btn-outline-primary me-1" data-bs-toggle="modal" data-bs-target="#modalEmprestimo">Emprestar</button>
+                  <button class="btn btn-sm btn-outline-secondary">Reservar</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1984 -->
+        <div class="col-md-4">
+          <div class="card exemplar-card h-100 bg-dark text-white border-secondary shadow-sm">
+            <div class="card-body d-flex flex-column">
+              <img class="img-fluid rounded mb-3" src="http://unlibrodaconsigliare.it/wp-content/uploads/2020/11/1984.jpg" alt="1984">
+              <h6 class="card-title">1984</h6>
+              <p class="card-text small mb-1">Autor: George Orwell</p>
+              <p class="card-text small mb-2">Editora: Rocco</p>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <span class="badge bg-warning text-dark">Reservado</span>
+                <div>
+                  <button class="btn btn-sm btn-outline-primary me-1" data-bs-toggle="modal" data-bs-target="#modalEmprestimo">Emprestar</button>
+                  <button class="btn btn-sm btn-outline-secondary">Detalhes</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- O PEQUENO PRÍNCIPE -->
+        <div class="col-md-4">
+          <div class="card exemplar-card h-100 bg-dark text-white border-secondary shadow-sm">
+            <div class="card-body d-flex flex-column">
+              <img class="img-fluid rounded mb-3"
+                src="https://d2r9epyceweg5n.cloudfront.net/stores/216/350/products/0041-4caef70bffbd554db615239925474593-1024-1024.jpg"
+                alt="O Pequeno Príncipe">
+              <h6 class="card-title">O Pequeno Príncipe</h6>
+              <p class="card-text small mb-1">Autor: Antoine de Saint-Exupéry</p>
+              <p class="card-text small mb-2">Editora: Agir</p>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <span class="badge bg-danger">Atrasado</span>
+                <div>
+                  <button class="btn btn-sm btn-outline-primary me-1" data-bs-toggle="modal" data-bs-target="#modalEmprestimo">Emprestar</button>
+                  <button class="btn btn-sm btn-outline-secondary">Detalhes</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- USE A CABEÇA! JAVA -->
+        <div class="col-md-4">
+          <div class="card exemplar-card h-100 bg-dark text-white border-secondary shadow-sm">
+            <div class="card-body d-flex flex-column">
+              <img class="img-fluid rounded mb-3"
+                src="https://m.media-amazon.com/images/I/610D1O8WWOL._SL1426_.jpg"
+                alt="Use a Cabeça! Java">
+              <h6 class="card-title">Use a Cabeça! Java</h6>
+              <p class="card-text small mb-1">Autor: Kathy Sierra e Bert Bates</p>
+              <p class="card-text small mb-2">Editora: Alta Books</p>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <span class="badge bg-success">Disponível</span>
+                <div>
+                  <button class="btn btn-sm btn-outline-primary me-1" data-bs-toggle="modal" data-bs-target="#modalEmprestimo">Emprestar</button>
+                  <button class="btn btn-sm btn-outline-secondary">Detalhes</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PYTHON CRASH COURSE -->
+        <div class="col-md-4">
+          <div class="card exemplar-card h-100 bg-dark text-white border-secondary shadow-sm">
+            <div class="card-body d-flex flex-column">
+              <img class="img-fluid rounded mb-3"
+                src="https://cdn2.penguin.com.au/covers/original/9781718502703.jpg"
+                alt="Python Crash Course">
+              <h6 class="card-title">Python Crash Course</h6>
+              <p class="card-text small mb-1">Autor: Eric Matthes</p>
+              <p class="card-text small mb-2">Editora: Novatec</p>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <span class="badge bg-warning text-dark">Reservado</span>
+                <div>
+                  <button class="btn btn-sm btn-outline-primary me-1" data-bs-toggle="modal" data-bs-target="#modalEmprestimo">Emprestar</button>
+                  <button class="btn btn-sm btn-outline-secondary">Detalhes</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PHP E MYSQL: NOVATEC -->
+        <div class="col-md-4">
+          <div class="card exemplar-card h-100 bg-dark text-white border-secondary shadow-sm">
+            <div class="card-body d-flex flex-column">
+              <img class="img-fluid rounded mb-3"
+                src="https://www.recyclivre.com/media/cache/sylius_shop_product_original/d9/9e/4ed4932c4bb7ec1d8dd8b649d176.jpg"
+                alt="PHP e MySQL: Novatec">
+              <h6 class="card-title">PHP e MySQL: Novatec</h6>
+              <p class="card-text small mb-1">Autor: Luke Welling e Laura Thomson</p>
+              <p class="card-text small mb-2">Editora: Novatec</p>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <span class="badge bg-danger">Atrasado</span>
+                <div>
+                  <button class="btn btn-sm btn-outline-primary me-1" data-bs-toggle="modal" data-bs-target="#modalEmprestimo">Emprestar</button>
+                  <button class="btn btn-sm btn-outline-secondary">Detalhes</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= Histórico ===============-->
+    <section id="screen-history" class="screen d-none">
+      <h4>Histórico de Ações</h4>
+      <div class="card bg-dark p-3 mb-3">
+        <table class="table table-dark table-striped table-sm">
+          <thead>
+            <tr>
+              <th>Data/Hora</th>
+              <th>Ação</th>
+              <th>Usuário</th>
+              <th>Exemplar</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Será preenchido via JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ======= Atrasos e multas ========-->
+    <section id="screen-penalties" class="screen d-none">
+      <h4>Atrasos e Multas</h4>
+      <div class="card bg-dark p-3 mb-3">
+        <table class="table table-dark table-striped table-sm">
+          <thead>
+            <tr>
+              <th>Usuário</th>
+              <th>Exemplar</th>
+              <th>Dias de Atraso</th>
+              <th>Multa (R$)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Será preenchido via JS -->
+          </tbody>
+        </table>
+        <button class="btn btn-warning mt-2">Atualizar Multas</button>
+      </div>
+    </section>
+
+    <!-- ======= Cadastrar exemplar ======-->
+     <section id="screen-register-copy" class="screen d-none">
+      <h4>Cadastrar Exemplar</h4>
+      <div class="card bg-dark p-3 mb-3">
+        <form id="formCadastrarExemplar">
+          <div class="row g-3">
+            <div class="col-md-4">
+              <label class="form-label">Título</label>
+              <input class="form-control bg-dark text-white border-secondary" placeholder="Título do livro" name="titulo">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Autor</label>
+              <input class="form-control bg-dark text-white border-secondary" placeholder="Nome do autor" name="autor">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Editora</label>
+              <input class="form-control bg-dark text-white border-secondary" placeholder="Editora" name="editora">
+            </div>
+          </div>
+          <div class="row g-3 mt-2">
+            <div class="col-md-4">
+              <label class="form-label">ISBN</label>
+              <input class="form-control bg-dark text-white border-secondary" placeholder="ISBN" name="isbn">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Quantidade</label>
+              <input type="number" class="form-control bg-dark text-white border-secondary" placeholder="Quantidade" name="quantidade">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Status</label>
+              <select class="form-select bg-dark text-white border-secondary" name="status">
+                <option value="disponivel" selected>Disponível</option>
+                <option value="reservado">Reservado</option>
+                <option value="atrasado">Atrasado</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn btn-primary mt-3">Cadastrar Exemplar</button>
+        </form>
+      </div>
+    </section>
+
+        <!-- ========== Reserva ========= -->
+        <section id="screen-reservation" class="screen d-none">
+          <h4>Reservas</h4>
+          <div class="card bg-dark p-3 mb-3">
+            <p>Gerenciamento de reservas ativas e fila de espera.</p>
+            <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#modalReserva">Nova Reserva</button>
+          </div>
+        </section>
+
+        <!-- ========== Relatórios ========= -->
+        <section id="screen-reports" class="screen d-none">
+          <h4>Relatórios</h4>
+          <div class="card bg-dark p-3 mb-3">
+            <div class="row g-2">
+              <div class="col-md-4"><input class="form-control bg-dark text-white border-secondary" placeholder="Período inicial"></div>
+              <div class="col-md-4"><input class="form-control bg-dark text-white border-secondary" placeholder="Período final"></div>
+              <div class="col-md-4">
+                <select class="form-select bg-dark text-white border-secondary">
+                  <option>Tipo de Usuário</option>
+                  <option>Aluno</option>
+                  <option>Professor</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn btn-primary mt-3"><i class="bi bi-file-earmark-text"></i> Gerar Relatório</button>
+          </div>
+        </section>
+
+        <!-- ========== Parâmetros ========= -->
+        <section id="screen-settings" class="screen d-none">
+          <h4>Parâmetros do Sistema</h4>
+          <div class="card bg-dark p-3">
+            <div class="row g-3">
+              <div class="col-md-4">
+                <label class="form-label">Prazo (dias) aluno</label>
+                <input class="form-control bg-dark text-white border-secondary" placeholder="7">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Prazo (dias) professor</label>
+                <input class="form-control bg-dark text-white border-secondary" placeholder="14">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Multa por dia (R$)</label>
+                <input class="form-control bg-dark text-white border-secondary" placeholder="0,50">
+              </div>
+            </div>
+            <button class="btn btn-outline-light mt-3"><i class="bi bi-save2"></i> Salvar Configurações</button>
+          </div>
+        </section>
+
+        <!-- ========== Auditoria ========= -->
+        <section id="screen-audit" class="screen d-none">
+          <h4>Auditoria</h4>
+          <div class="card bg-dark p-3 mb-3">
+            <table class="table table-dark table-sm">
+              <thead>
+                <tr><th>Usuário</th><th>Ação</th><th>Entidade</th><th>Data/Hora</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Admin</td><td>Emprestou</td><td>Livro</td><td>29/10/2025 14:05</td></tr>
+                <tr><td>Nicolas</td><td>Devolveu</td><td>Exemplar</td><td>29/10/2025 14:10</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </div>
+    </section>
+  </div>
+
+  <!-- ============= MODAIS ============= -->
+
+  <!-- Empréstimo -->
+  <div class="modal fade" id="modalEmprestimo" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content bg-dark text-light border-secondary shadow-lg">
+        <div class="modal-header">
+          <h5><i class="bi bi-book-half text-primary me-2"></i>Novo Empréstimo</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <input class="form-control bg-dark text-white border-secondary mb-2" placeholder="Usuário / RA">
+          <input class="form-control bg-dark text-white border-secondary mb-2" placeholder="Exemplar / ISBN">
+          <input class="form-control bg-dark text-white border-secondary mb-2" type="date">
+        </div>
+        <div class="modal-footer border-secondary">
+          <button class="btn btn-outline-light" data-bs-dismiss="modal">Cancelar</button>
+          <button class="btn btn-primary">Confirmar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Devolução -->
+  <div class="modal fade" id="modalDevolucao" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content bg-dark text-light border-secondary shadow-lg">
+        <div class="modal-header">
+          <h5><i class="bi bi-arrow-return-left text-success me-2"></i>Registrar Devolução</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <input class="form-control bg-dark text-white border-secondary mb-2" placeholder="Usuário / RA">
+          <input class="form-control bg-dark text-white border-secondary mb-2" placeholder="Exemplar / Tombo">
+          <input class="form-control bg-dark text-white border-secondary mb-2" type="date">
+          <input class="form-control bg-dark text-white border-secondary mb-2" placeholder="Dias de atraso">
+          <input class="form-control bg-dark text-white border-secondary mb-2" placeholder="Multa (R$)">
+          <textarea class="form-control bg-dark text-white border-secondary mb-2" rows="2" placeholder="Observações"></textarea>
+        </div>
+        <div class="modal-footer border-secondary">
+          <button class="btn btn-outline-light" data-bs-dismiss="modal">Cancelar</button>
+          <button class="btn btn-success">Confirmar Devolução</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reserva -->
+  <div class="modal fade" id="modalReserva" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content bg-dark text-light border-secondary shadow-lg">
+        <div class="modal-header">
+          <h5><i class="bi bi-bookmark-plus text-info me-2"></i>Nova Reserva</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <input class="form-control bg-dark text-white border-secondary mb-2" placeholder="Usuário / RA">
+          <input class="form-control bg-dark text-white border-secondary mb-2" placeholder="Obra (título)">
+          <input class="form-control bg-dark text-white border-secondary mb-2" type="datetime-local">
+          <select class="form-select bg-dark text-white border-secondary mb-2">
+            <option selected>Status</option>
+            <option>Ativa</option><option>Expirada</option><option>Atendida</option><option>Cancelada</option>
+          </select>
+        </div>
+        <div class="modal-footer border-secondary">
+          <button class="btn btn-outline-light" data-bs-dismiss="modal">Cancelar</button>
+          <button class="btn btn-info">Confirmar Reserva</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>

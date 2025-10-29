@@ -1,0 +1,196 @@
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #121212;
+  color: #fff;
+  min-height: 100vh;
+}
+
+/* ---------- LOGIN / CADASTRO ---------- */
+#modalLog {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+}
+
+#campoDosLogs {
+  width: 100%;
+  max-width: 450px;
+}
+
+/* Inputs */
+input, select, textarea {
+  background-color: #1e1e1e;
+  border: 1px solid #555;
+  color: #fff;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: #0d6efd;
+  outline: none;
+}
+
+/* ---------- APP PRINCIPAL ---------- */
+.app {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.sidebar {
+  width: 220px;
+  min-width: 180px;
+  background-color: #1b1b1b;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.sidebar .nav-link {
+  color: #ccc;
+  padding: 0.75rem 1rem;
+  transition: 0.3s;
+}
+
+.sidebar .nav-link.active,
+.sidebar .nav-link:hover {
+  background-color: #0d6efd;
+  color: #fff;
+  border-radius: 5px;
+}
+
+/* Conteúdo principal */
+.main-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+/* Topbar */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid #333;
+  background-color: #1b1b1b;
+  flex-shrink: 0;
+}
+
+/* Cards responsivos */
+.card {
+  background-color: #1e1e1e;
+  color: #fff;
+  border: 1px solid #333;
+  border-radius: 0.5rem;
+}
+
+#exemplarList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+/* Botão flutuante */
+.fab {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  border-radius: 50px;
+  padding: 0.75rem 1rem;
+  z-index: 100;
+}
+
+/* Painel de filtros */
+.filter-panel {
+  position: fixed;
+  top: 70px;
+  right: 1rem;
+  width: 250px;
+  max-width: 90%;
+  background-color: #1b1b1b;
+  border: 1px solid #333;
+  border-radius: 0.5rem;
+  display: none;
+  z-index: 99;
+}
+
+.filter-panel.active {
+  display: block;
+}
+
+/* ================== RESPONSIVIDADE @MEDIA ================== */
+@media screen and (max-width: 1200px) {
+  .sidebar {
+    width: 220px;
+  }
+  .main-area {
+    margin-left: 220px;
+  }
+}
+
+@media screen and (max-width: 992px) {
+  .sidebar {
+    position: fixed;
+    left: -250px;
+    transition: 0.3s;
+    z-index: 1050;
+  }
+  .sidebar.active {
+    left: 0;
+  }
+  .main-area {
+    margin-left: 0;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  #modalLog {
+    padding: 1rem;
+  }
+  #campoDosLogs {
+    max-width: 100%;
+  }
+  .topbar {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .search-group {
+    width: 100%;
+  }
+  .card.exemplar-card img {
+    max-height: 200px;
+    object-fit: cover;
+  }
+  #filterPanel {
+    width: 90%;
+    right: 5%;
+  }
+}
+
+@media screen and (max-width: 576px) {
+  .card.exemplar-card {
+    flex-direction: column;
+  }
+  .card.exemplar-card .mt-auto {
+    justify-content: center;
+    gap: 0.5rem;
+  }
+  .fab {
+    bottom: 1rem;
+    right: 1rem;
+    padding: 0.5rem 0.75rem;
+  }
+  .modal-dialog {
+    max-width: 95%;
+    margin: 1rem;
+  }
+}
